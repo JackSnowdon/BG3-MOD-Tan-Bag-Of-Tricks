@@ -30,9 +30,15 @@ GetHostCharacter(_Player)
 THEN
 RemoveAllPartyFollowers(_Player);
 DisappearOutOfSightTo((CHARACTER)_Summon, _Player, "Walk", 0, "", 0);
-ObjectTimerLaunch(_Summon, "SDL_TanBag_Disappear", 5000);
+ObjectTimerLaunch(_Summon, "SDL_TanBag_Disappear", 1000);
 
 IF
 ObjectTimerFinished(_Summon, "SDL_TanBag_Disappear")
+THEN
+PlayEffect(_Summon, VFX_Cinematic_VampireSpawn_Despawn_01_548f6966-1fd0-16e7-e977-7f895c7a7752, "", 1.0);
+ObjectTimerLaunch(_Summon, "SDL_TanBag_FadeOut", 345);
+
+IF
+ObjectTimerFinished(_Summon, "SDL_TanBag_FadeOut")
 THEN
 SetOnStage(_Summon, 0);
